@@ -1,5 +1,5 @@
 import React from "react";
-import { ExternalLink, Github, FileText, Mail, Linkedin, ChevronRight } from "lucide-react";
+import { ExternalLink, Github, FileText, Mail, Linkedin, ChevronRight, BookOpen } from "lucide-react";
 import { projects } from "../../data/projects";
 import { useAppStore } from "../../store/useAppStore";
 import { HUB_IDS, SECTIONS, sectionOf } from "../Scene/networkLayout";
@@ -88,6 +88,17 @@ export function ProjectModal() {
 
           {p.description && <Description text={p.description} />}
 
+          {p.links && p.links.length > 0 && (
+            <div className="mb-6 flex flex-wrap gap-2">
+              {p.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="btn-glass min-h-[36px] px-4 text-[13px]">
+                  {l.label === "LinkedIn" ? <Linkedin size={15} /> : <ExternalLink size={15} />}
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          )}
+
           {p.id === "resume" && (
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-prominent w-full sm:w-auto">
               <FileText size={18} />
@@ -135,10 +146,16 @@ export function ProjectModal() {
                 </div>
               )}
 
-              {(p.demoUrl || p.githubUrl) && (
+              {(p.paperUrl || p.demoUrl || p.githubUrl) && (
                 <div className="flex flex-wrap gap-3">
+                  {p.paperUrl && (
+                    <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" className="btn-prominent">
+                      <BookOpen size={16} />
+                      Read Paper
+                    </a>
+                  )}
                   {p.demoUrl && (
-                    <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-prominent">
+                    <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className={p.paperUrl ? "btn-glass" : "btn-prominent"}>
                       <ExternalLink size={16} />
                       Live Demo
                     </a>
@@ -148,7 +165,7 @@ export function ProjectModal() {
                       href={p.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={p.demoUrl ? "btn-glass" : "btn-prominent"}
+                      className={p.demoUrl || p.paperUrl ? "btn-glass" : "btn-prominent"}
                     >
                       <Github size={16} />
                       Source Code

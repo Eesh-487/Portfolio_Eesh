@@ -23,11 +23,12 @@ export const SECTIONS = {
 } as const;
 export type SectionId = keyof typeof SECTIONS;
 
-// Render resolution: on larger screens at least 2x (supersampled on standard displays, so thin fibres stay
-// crisp) and up to 3x on dense ones; phones stay at native up to 2x for battery and frame rate
+// Render resolution: never above the screen's own density (supersampling a full-screen canvas costs
+// 2–4x the fill rate); capped at 1.5x on larger screens, where bloom + MSAA keep thin fibres smooth,
+// and at 2x on phones, whose screens are small enough to afford it
 const DEVICE_DPR = Math.max(window.devicePixelRatio || 1, 1);
 export const RENDER_DPR = window.matchMedia('(min-width: 768px)').matches
-  ? Math.min(Math.max(DEVICE_DPR, 2), 3)
+  ? Math.min(DEVICE_DPR, 1.5)
   : Math.min(DEVICE_DPR, 2);
 // gl_PointSize is in device pixels; scale point sprites so they keep the size they were tuned at (native, up to 2x)
 export const POINT_SCALE = (RENDER_DPR / Math.min(DEVICE_DPR, 2)).toFixed(3);

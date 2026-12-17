@@ -11,6 +11,8 @@ export interface Project {
   connections?: string[];
   email?: string;
   linkedinUrl?: string;
+  paperUrl?: string;    // published paper, shown as the main action on research entries
+  links?: { label: string; url: string }[]; // profile links (LinkedIn, ORCID, publishers)
   tagline?: string;     // one line for hover previews and panel headers
   featured?: boolean;   // strongest work renders as a larger neuron
 }

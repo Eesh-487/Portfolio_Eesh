@@ -280,12 +280,12 @@ export function Neuron({ project, matched, searching }: NeuronProps) {
         </mesh>
 
         <mesh raycast={() => null}>
-          <icosahedronGeometry args={[radius, 5]} />
+          <icosahedronGeometry args={[radius, 4]} />
           <shaderMaterial uniforms={uniforms} vertexShader={somaVertex} fragmentShader={somaFragment} />
         </mesh>
 
         <mesh raycast={() => null} scale={1.05}>
-          <icosahedronGeometry args={[radius, 4]} />
+          <icosahedronGeometry args={[radius, 3]} />
           <shaderMaterial uniforms={uniforms} vertexShader={somaVertex} fragmentShader={membraneFragment} {...additive} />
         </mesh>
 

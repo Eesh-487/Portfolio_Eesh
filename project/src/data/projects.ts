@@ -18,35 +18,17 @@ export const projects: Project[] = [
   category: 'personal',
   position: [0, 0, 0],
   description: `
-Hi, I'm Eesh — a passionate engineer, creative thinker, and lifelong learner driven by curiosity and a desire to solve real-world problems through technology.
+I'm an AI engineer who builds LLM-powered agents and machine learning systems that solve real problems, from supply-chain automation to disaster response.
 
-Technical Expertise
-- Building intelligent systems
-- Optimizing digital workflows
-- Exploring emerging technologies
+I ship production agentic AI at LumberFi, and I publish research in quantum machine learning and explainable AI.
 
-Background
-- Computer science foundation
-- Hands-on experience across the full development lifecycle
-
-Professional Focus
-- Working at the intersection of software engineering, data-driven insights, and user-focused design
-
-Project Experience
-- AI-powered applications and web platforms
-- Automation tools and research initiatives
-- LLM-powered agents for supply chain optimization
-- Disaster response platforms (ML + geospatial data)
-- Hybrid quantum-classical models for financial forecasting
-
-Areas of Interest
-- Artificial intelligence and machine learning
-- Distributed systems
-- Intelligent automation
-- Quantum computing applications
-
-I believe that great engineering is as much about empathy and clarity as it is about algorithms and architecture. Let's build something meaningful together.
+Interests: AI agents, distributed systems, intelligent automation, and quantum computing.
 `.trim(),
+  links: [
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/eesh-khanna/' },
+    { label: 'ORCID', url: 'https://orcid.org/0009-0008-5636-2488' },
+    { label: 'Springer Nature', url: 'https://link.springer.com/search?dc.creator=Eesh%20Khanna' },
+  ],
 
   size: 'large',
   connections: ['projects', 'research', 'experience', 'hackathons']
@@ -90,7 +72,7 @@ I believe that great engineering is as much about empathy and clarity as it is a
   position: sphericalPosition(16, (5 * Math.PI) / 3, Math.PI / 2),
   description: 'Get in touch via email or social links.',
   email: 'eesh.khanna30@gmail.com',
-  linkedinUrl: 'https://www.linkedin.com/in/eesh-khanna',
+  linkedinUrl: 'https://www.linkedin.com/in/eesh-khanna/',
   githubUrl: 'https://github.com/Eesh-487',
   size: 'large',
   connections: ['about-me']
@@ -186,12 +168,13 @@ I believe that great engineering is as much about empathy and clarity as it is a
     category: 'quantum',
     position: [17.4, 2, 19.3],
     description: `Quantum-Enhanced Forecasting Pipeline Integrating Sentiment Dynamics and Regime Modeling
-Expert Systems with Applications (ESWA), 2025 · In Proceedings, First Author
+Expert Systems with Applications (ESWA), 2026 · First Author
 
 - Hybrid quantum-classical pipeline integrating FinBERT sentiment and Hidden Markov regime modeling
 - Regime-conditioned Monte Carlo simulations and a novel Quantum-Enhanced Adam optimizer
 - Reduced pooled RMSE by 38.9% across recurrent models, reaching R² 0.9894 and 4.43% MAPE`,
     technologies: ['PennyLane', 'FinBERT', 'HMM', 'Monte Carlo', 'LSTM/GRU', 'PyTorch'],
+    paperUrl: 'https://www.sciencedirect.com/science/article/pii/S0957417426039163',
     size: 'medium',
     connections: ['research'],
   },
@@ -208,6 +191,7 @@ Springer, ICAIC 2025 · Co-author
 - Stratified K-Fold validation and SMOTE to handle class imbalance
 - 0.94 accuracy and 0.99 ROC AUC with TPOT, with LIME for transparent clinical insights`,
     technologies: ['TPOT', 'AutoML', 'LIME', 'SMOTE', 'Scikit-learn', 'TensorFlow'],
+    paperUrl: 'https://link.springer.com/chapter/10.1007/978-981-95-7241-0_30',
     size: 'medium',
     connections: ['research'],
   },

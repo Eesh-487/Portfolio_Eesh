@@ -38,7 +38,7 @@ function frameFor(id: string, aspect: number) {
 export function CameraRig() {
   const controls = useRef<OrbitControlsImpl>(null);
   const selected = useAppStore((s) => s.selectedProject);
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
   const gliding = useRef(true);
   const offset = useRef(0);
   const lift = useRef(0);
@@ -89,6 +89,8 @@ export function CameraRig() {
     c.autoRotate = !selected && !motionPaused && !dragging.current && !useAppStore.getState().hoveredProjectId
       && performance.now() - lastDrag.current > IDLE_BEFORE_ROTATE;
     if (!gliding.current) return;
+    // Keep frames coming until the glide lands (matters when the canvas renders on demand)
+    invalidate();
     const aspect = size.width / size.height;
     const frame = node && selected ? frameFor(selected.id, aspect) : null;
     const target = frame?.center ?? REST;
